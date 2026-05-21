@@ -2,6 +2,106 @@
 
 A production-grade system for automated resume screening, live AI interviews, and candidate evaluation using agentic AI with real-time video/audio processing and NLP intelligence.
 
+## 🏗️ System Architecture
+
+```mermaid
+graph TB
+    subgraph "Frontend Layer"
+        F[Next.js Frontend<br/>WebRTC UI<br/>Interview Dashboard]
+    end
+
+    subgraph "API Gateway Layer"
+        AG[API Gateway<br/>Request Routing]
+    end
+
+    subgraph "Microservices"
+        AS[AI Service<br/>• ATS Screening<br/>• Question Generation<br/>• Answer Evaluation<br/>• Interview Orchestration]
+        NS[Notification Service<br/>• Twilio SMS/WhatsApp<br/>• Email Notifications]
+        VS[Video Service<br/>• WebRTC Streaming<br/>• Face Detection<br/>• Fraud Detection]
+        AS2[Audio Service<br/>• Audio Analysis<br/>• Emotion Detection<br/>• Speech Recognition]
+        AuS[Auth Service<br/>• JWT Authentication<br/>• User Management]
+    end
+
+    subgraph "AI/ML Layer"
+        OAI[OpenAI LLM<br/>• GPT-4o for Questions<br/>• Embeddings for Similarity]
+        CV[Computer Vision<br/>• OpenCV<br/>• MediaPipe]
+        AL[Audio Processing<br/>• Librosa<br/>• Emotion Analysis]
+    end
+
+    subgraph "Data Layer"
+        PG[(PostgreSQL<br/>• Candidates<br/>• Interviews<br/>• Results)]
+        PN[(Pinecone Vector DB<br/>• Resume Embeddings<br/>• Job Descriptions<br/>• Answer Similarity)]
+        RD[(Redis Cache<br/>• Session Data<br/>• Real-time State)]
+    end
+
+    subgraph "Infrastructure Layer"
+        K[Kafka<br/>• Event Streaming]
+        T[Twilio API<br/>• SMS/WhatsApp]
+        S3[S3/Data Lake<br/>• Media Storage]
+    end
+
+    F --> AG
+    AG --> AS
+    AG --> NS
+    AG --> VS
+    AG --> AS2
+    AG --> AuS
+
+    AS --> OAI
+    AS --> CV
+    AS --> AL
+    AS --> PN
+    AS --> PG
+
+    VS --> CV
+    VS --> PN
+
+    AS2 --> AL
+    AS2 --> PN
+
+    NS --> T
+    NS --> PN
+
+    AuS --> PG
+
+    PG <--> RD
+    PN <--> RD
+
+    AS --> K
+    NS --> K
+    VS --> K
+    AS2 --> K
+```
+
+### 🔑 Key Components
+
+#### Frontend Layer
+- **Next.js**: React-based UI with real-time video/audio
+- **WebRTC**: P2P streaming for live interviews
+- **Dashboard**: Candidate scores, ATS results, hiring recommendations
+
+#### Microservices
+- **AI Service**: Core orchestration, ATS screening, question generation
+- **Notification Service**: Multi-channel notifications (SMS/WhatsApp/Email)
+- **Video Service**: Face detection, fraud detection, streaming
+- **Audio Service**: Speech analysis, emotion detection
+- **Auth Service**: JWT authentication and user management
+
+#### AI/ML Layer
+- **OpenAI**: LLM for natural language processing and embeddings
+- **Computer Vision**: Face detection, eye tracking, fraud detection
+- **Audio Processing**: Pitch, tone, emotion analysis
+
+#### Data Layer
+- **PostgreSQL**: Relational data storage
+- **Pinecone**: Vector similarity for ATS screening
+- **Redis**: Caching and real-time state
+
+#### Infrastructure
+- **Kafka**: Event-driven architecture
+- **Twilio**: Communication API
+- **S3**: Media storage and data lake
+
 ## Architecture Overview
 
 - **Frontend**: Next.js with WebRTC for real-time video/audio
