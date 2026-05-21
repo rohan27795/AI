@@ -1,0 +1,23 @@
+{
+  "dashboard": {
+    "title": "AI Interviewer Platform",
+    "panels": [
+      {
+        "title": "Interview Count",
+        "type": "stat"
+      },
+      {
+        "title": "Candidate Score Distribution",
+        "type": "graph"
+      },
+      {
+        "title": "Fraud Detection Alerts",
+        "type": "stat"
+      },
+      {
+        "title": "System Health",
+        "type": "stat"
+      }
+    ]
+  }
+}

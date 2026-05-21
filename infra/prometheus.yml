@@ -1,0 +1,8 @@
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+
+scrape_configs:
+  - job_name: 'fastapi'
+    static_configs:
+      - targets: ['auth-service:8000', 'ai-service:8000', 'notification-service:8000', 'video-service:8000', 'audio-service:8000']
